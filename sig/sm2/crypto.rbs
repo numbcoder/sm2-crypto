@@ -1,0 +1,22 @@
+class SM2Crypto
+  VERSION: String
+
+  type key = String | OpenSSL::PKey::PKey
+  type cipher_mode = 0 | 1
+
+  def initialize: (public_key: key) -> void
+                | (private_key: key, ?password: String?) -> void
+
+  def encrypt: (String data, ?cipher_mode: cipher_mode) -> String
+  def decrypt: (String data, ?cipher_mode: cipher_mode) -> String
+  def get_public_key: (?format: :binary | :pem) -> String
+  def sign: (String data, ?sm3_hash: bool, ?user_id: String, ?asn1: bool) -> String
+  def verify: (String data, String signature, ?sm3_hash: bool, ?user_id: String, ?asn1: bool) -> bool
+
+  def self.kdf: (String key, Integer klen) -> Array[Integer]
+  def self.encrypt: (key public_key, String data, ?cipher_mode: cipher_mode) -> String
+  def self.decrypt: (key private_key, String data, ?cipher_mode: cipher_mode, ?password: String?) -> String
+  def self.get_public_key: (key private_key, ?password: String?, ?format: :binary | :pem) -> String
+  def self.sign: (key private_key, String data, ?sm3_hash: bool, ?user_id: String, ?asn1: bool, ?password: String?) -> String
+  def self.verify: (key public_key, String data, String signature, ?sm3_hash: bool, ?user_id: String, ?asn1: bool) -> bool
+end
